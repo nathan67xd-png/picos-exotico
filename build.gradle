@@ -14,6 +14,10 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Reconocimiento de voz (se empaqueta dentro del mod)
+    implementation("com.alphacephei:vosk:0.3.45") { transitive = false }
+    include("com.alphacephei:vosk:0.3.45") { transitive = false }
 }
 
 processResources {

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "minecraft:wooden_pickaxe",
+  "result": {
+    "id": "exoticpickaxes:triple_wooden_pickaxe"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

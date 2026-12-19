@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "exoticpickaxes",
+  "version": "${version}",
+  "name": "Picos Exoticos",
+  "description": "Picos que rompen 3, 9 o 27 bloques, se mejoran en el horno, y voz para invocar objetos, bloques y estructuras.",
+  "authors": ["Tu nombre"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.exotico.picos.ExoticPickaxes"],
+    "client": ["com.exotico.picos.VoiceClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
