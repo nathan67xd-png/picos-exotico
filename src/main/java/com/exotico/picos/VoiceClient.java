@@ -96,13 +96,13 @@ public class VoiceClient implements ClientModInitializer {
 
     private static void say(String msg) {
         Minecraft mc = Minecraft.getInstance();
-        mc.execute(() -> mc.gui.getChat().addMessage(Component.literal(msg)));
+        mc.execute(() -> { if (mc.player != null) mc.player.sendSystemMessage(Component.literal(msg)); });
     }
 
     private static void handle(String heard) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        mc.gui.getChat().addMessage(Component.literal("[Voz] Escuche: " + heard));
+        mc.player.sendSystemMessage(Component.literal("[Voz] Escuche: " + heard));
 
         StringBuilder sb = new StringBuilder();
         for (String w : Voz.normalize(heard).split("\\s+")) {
@@ -120,7 +120,7 @@ public class VoiceClient implements ClientModInitializer {
         if (id != null) {
             mc.player.connection.sendCommand("voz id " + id);
         } else {
-            mc.gui.getChat().addMessage(Component.literal("[Voz] No encontre nada llamado '" + word + "'"));
+            mc.player.sendSystemMessage(Component.literal("[Voz] No encontre nada llamado '" + word + "'"));
         }
     }
 
