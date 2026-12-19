@@ -2,7 +2,7 @@ package com.exotico.picos;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -79,8 +79,8 @@ public class ExoticPickaxes implements ModInitializer {
                         .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
                 Registry.register(BuiltInRegistries.ITEM, key, item);
                 TIERS.put(item, t);
-                ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-                        .register(entries -> entries.accept(item));
+                CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+                        .register(output -> output.accept(item));
             }
         }
     }
@@ -159,7 +159,7 @@ public class ExoticPickaxes implements ModInitializer {
                 e.setDeltaMovement(0, 0, 0);
                 level.addFreshEntity(e);
             }
-            sender.displayClientMessage(Component.literal("Lluvia de " + text + "!"), true);
+            sender.sendSystemMessage(Component.literal("Lluvia de " + text + "!"));
         });
     }
 
