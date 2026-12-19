@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "minecraft:diamond_pickaxe",
+  "result": {
+    "id": "exoticpickaxes:triple_diamond_pickaxe"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

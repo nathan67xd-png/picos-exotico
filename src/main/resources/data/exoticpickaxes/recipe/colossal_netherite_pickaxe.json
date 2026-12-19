@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "exoticpickaxes:nonuple_netherite_pickaxe",
+  "result": {
+    "id": "exoticpickaxes:colossal_netherite_pickaxe"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}
